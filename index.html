@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Vehículos</title>
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+      <div class="container">
+        <div class="header">
+            <h1>LQM AUTO IMPORT</h1>
+            <img src="./img/lqm.png" alt="Logo de LQM Auto" class="logo-header">
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('register')">Registrar Vehículo</button>
+            <button class="tab" onclick="showTab('list')">Ver Vehículos</button>
+        </div>
+
+        <div class="content">
+            <!-- TAB REGISTRAR -->
+            <div id="register" class="tab-content active">
+                <h2 style="margin-bottom: 20px; color: #495057;">Registrar Nuevo Vehículo</h2>
+                <form id="vehicleForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Marca Vehículo *</label>
+                            <input type="text" id="marca" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Modelo Vehículo *</label>
+                            <input type="text" id="modelo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio Compra Subasta *</label>
+                            <input type="number" id="precioCompra" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gestión de Compra</label>
+                            <input type="number" id="gestionCompra" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Grúa</label>
+                            <input type="number" id="grua" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Título</label>
+                            <input type="number" id="titulo" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Piezas</label>
+                            <input type="number" id="piezas" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Mano de Obra</label>
+                            <input type="number" id="manoObra" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Flete</label>
+                            <input type="number" id="flete" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Impuesto</label>
+                            <input type="number" id="impuesto" step="0.01" value="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Vehículo</button>
+                </form>
+            </div>
+
+            <!-- TAB LISTAR -->
+            <div id="list" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #495057;">Vehículos Registrados</h2>
+                
+                <div class="stats" id="stats"></div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Buscar por marca o modelo...">
+                </div>
+
+                <div class="table-container">
+                    <table id="vehiclesTable">
+                        <thead>
+                            <tr>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Precio Compra</th>
+                                <th>Gestión Compra</th>
+                                <th>Grúa</th>
+                                <th>Título</th>
+                                <th>Piezas</th>
+                                <th>Mano de Obra</th>
+                                <th>Flete</th>
+                                <th>Impuesto</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehiclesBody"></tbody>
+                    </table>
+                    <div id="emptyState" class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <h3>No hay vehículos registrados</h3>
+                        <p>Comienza registrando tu primer vehículo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/script.js">    </script>
+</body>
+</html>
